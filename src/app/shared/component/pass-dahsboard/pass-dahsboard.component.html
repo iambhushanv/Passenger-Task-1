@@ -1,0 +1,34 @@
+
+<div class="row">
+    <div class="col-md-12">
+        <app-pass-count
+         [CheckInCount]="checkInArray.length"
+            [totalCount]="getpassArr.length"
+            >
+        ></app-pass-count>
+
+       <div class="card mb-4" *ngIf="getpassArr.length > 0 ; else noPassenger">
+        <div class="card-body">
+             <ul class="list-group mb-4">
+            <li class="list-group-item" *ngFor="let pass of getpassArr ; trackBy : trackByFun">
+                {{pass.fullname}}
+            </li>
+        </ul>
+        </div>
+       </div>
+        <ng-template #noPassenger>
+                <p class="alert alert-info">
+                    No Passengers !!!
+                </p>
+            </ng-template>
+
+        <app-pass-card
+        *ngFor="let pass of getpassArr ; trackBy : trackByFun"
+            (emitCheckedInflag)="getRemoveFlag($event)"
+
+        [passObj]="pass"
+        ></app-pass-card>
+    </div>
+
+
+</div>
