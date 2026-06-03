@@ -25,7 +25,7 @@
         <app-pass-card
         *ngFor="let pass of getpassArr ; trackBy : trackByFun"
             (emitCheckedInflag)="getRemoveFlag($event)"
-
+            
         [passObj]="pass"
         ></app-pass-card>
     </div>
