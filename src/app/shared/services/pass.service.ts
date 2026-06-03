@@ -54,7 +54,7 @@ export class PassService {
     let getIndex = this.passengerArray.findIndex( p => p.id === id)
     let removedPass = this.passengerArray.splice(getIndex, 1)
     return of({
-      msg : `The Passenger with id ${id} is upadated successfully !!!`,
+      msg : `The Passenger with id ${id} is removed successfully !!!`,
       data : removedPass[0]
     })
   }
